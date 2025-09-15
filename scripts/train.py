@@ -6,7 +6,10 @@ import torch.nn as nn
 
 def train_model(model:nnLSTM,train_loader,val_loader,lr,epochs):
     #Initialize optimizer and Loss function
-    optimizer= torch.optim.SGD(params=model.parameters(),lr=lr,momentum=0.9)
+
+    print("Starting the model training.....")
+    #optimizer= torch.optim.SGD(params=model.parameters(),lr=lr,momentum=0.9)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     loss_fn= nn.MSELoss()
 
     #Loop over epochs
@@ -19,7 +22,8 @@ def train_model(model:nnLSTM,train_loader,val_loader,lr,epochs):
 
             #Training Loop
             y_pred=model(x)
-            loss=loss_fn(y_pred,y)
+
+            loss=loss_fn(y_pred.squeeze(),y)
             current_loss+=loss.item()
 
             optimizer.zero_grad()
@@ -35,7 +39,7 @@ def train_model(model:nnLSTM,train_loader,val_loader,lr,epochs):
         with torch.no_grad():
             for x,y in val_loader:
                 y_pred=model(x)
-                loss=loss_fn(y_pred,y)
+                loss=loss_fn(y_pred.squeeze(),y)
                 current_loss+=loss.item()
 
 
