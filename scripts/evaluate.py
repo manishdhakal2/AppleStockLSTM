@@ -40,7 +40,7 @@ def eval_model(model: nnLSTM, data_x:np.ndarray,data_y:np.ndarray, device):
     if response in ["y","Y"]:
         export_model(model)
         with open("../data/metrics.txt","w") as f:
-            f.write(response)
+            f.write(metrics)
 
 
 def load_scaler(path):
